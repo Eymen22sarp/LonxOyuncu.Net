@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>LonxOyuncu | Pro Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { margin: 0; background: #0a0a0a; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        h1 { font-size: clamp(40px, 10vw, 80px); text-transform: uppercase; letter-spacing: 5px; background: linear-gradient(to right, #ff4757, #2ed573, #1e90ff, #ff4757); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; margin-bottom: 5px; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .v-badge { background: rgba(255,255,255,0.05); padding: 8px 20px; border-radius: 50px; border: 1px solid #2ed573; color: #2ed573; font-weight: bold; margin-bottom: 25px; }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 18px 40px; font-size: 20px; font-weight: bold; border-radius: 12px; cursor: pointer; border: none; transition: 0.3s; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .btn-ip { background: white; color: black; }
+        .btn-discord { background: #7289da; color: white; }
+        .btn:hover { transform: scale(1.05); }
+        #notif { position: fixed; top: -100px; right: 20px; background: #2ed573; padding: 20px; border-radius: 10px; transition: 0.5s; z-index: 100; }
+        .admin-key { position: fixed; bottom: 10px; right: 10px; opacity: 0.1; color: white; text-decoration: none; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div id="notif">✅ IP Kopyalandı!</div>
+    <h1>LonxOyuncu</h1>
+    <div class="v-badge">1.8.9 - 1.21.2</div>
+    <div class="btn-group">
+        <button class="btn btn-ip" onclick="copyIp()"><i class="fas fa-copy"></i> LonxOyuncu.net</button>
+        <a href="https://discord.gg/Z82psJd4" target="_blank" class="btn btn-discord"><i class="fab fa-discord"></i> Discord</a>
+    </div>
+    <a href="admin.html" class="admin-key">Panel</a>
+    <script>
+        function copyIp() {
+            navigator.clipboard.writeText("LonxOyuncu.net");
+            const n = document.getElementById('notif');
+            n.style.top = '20px';
+            setTimeout(() => { n.style.top = '-100px'; }, 3000);
+        }
+    </script>
+</body>
+</html>
